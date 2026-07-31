@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1785528943855,
+      "tag": "0000_free_blazing_skull",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1785529628760,
+      "tag": "0001_icy_gwen_stacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1785530545569,
+      "tag": "0002_gigantic_ozymandias",
+      "breakpoints": true
+    }
+  ]
+}
