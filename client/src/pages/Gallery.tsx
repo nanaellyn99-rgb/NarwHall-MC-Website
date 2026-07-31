@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Navbar } from '@/components/Navbar';
+import { PageBackground } from '@/components/PageBackground';
+import { Images } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -17,18 +19,23 @@ export default function Gallery() {
     : gallery;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
-      <Navbar />
+    <div className="relative min-h-screen bg-slate-900">
+      <PageBackground />
+      <div className="relative z-10">
+        <Navbar />
 
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-cyan-300">
-            Galeri Member
-          </h1>
-          <p className="text-cyan-200 text-lg">
-            Lihat momen seru dari para member Narwhall MC
-          </p>
-        </div>
+        <div className="max-w-7xl mx-auto px-4 py-14">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 mb-4">
+              <Images className="h-7 w-7 text-cyan-300" />
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-cyan-300">
+              Galeri Member
+            </h1>
+            <p className="text-cyan-200 text-lg">
+              Lihat momen seru dari para member Narwhall MC
+            </p>
+          </div>
 
         {/* Filter Kategori */}
         {!categoriesLoading && categories && categories.length > 0 && (
@@ -65,7 +72,7 @@ export default function Gallery() {
         {isLoading ? (
           <div className="grid md:grid-cols-4 gap-4">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-              <div key={i} className="aspect-square rounded-lg overflow-hidden">
+              <div key={i} className="aspect-square rounded-2xl overflow-hidden">
                 <Skeleton className="w-full h-full" />
               </div>
             ))}
@@ -76,7 +83,7 @@ export default function Gallery() {
               {filteredGallery.map((item) => (
                 <div
                   key={item.id}
-                  className="aspect-square rounded-lg overflow-hidden cursor-pointer group relative"
+                  className="aspect-square rounded-2xl overflow-hidden cursor-pointer group relative border border-cyan-500/20 hover:border-cyan-500/50 transition-colors"
                   onClick={() => setSelectedImage(item)}
                 >
                   <img
@@ -105,7 +112,7 @@ export default function Gallery() {
                   <img
                     src={selectedImage?.imageUrl}
                     alt={selectedImage?.memberName}
-                    className="w-full rounded-lg"
+                    className="w-full rounded-2xl"
                   />
                   {selectedImage?.description && (
                     <p className="mt-4 text-cyan-200">{selectedImage.description}</p>
@@ -115,12 +122,13 @@ export default function Gallery() {
             </Dialog>
           </>
         ) : (
-          <div className="text-center py-12">
-            <p className="text-cyan-200 text-lg">
-              {selectedCategoryId ? 'Belum ada foto di kategori ini' : 'Belum ada foto di galeri'}
-            </p>
-          </div>
-        )}
+          <div className="text-center py-16 bg-blue-900/30 border border-cyan-500/20 rounded-3xl backdrop-blur-sm">
+              <p className="text-cyan-200 text-lg">
+                {selectedCategoryId ? 'Belum ada foto di kategori ini' : 'Belum ada foto di galeri'}
+              </p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

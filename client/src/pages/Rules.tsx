@@ -1,7 +1,8 @@
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ScrollText } from 'lucide-react';
+import { PageBackground } from '@/components/PageBackground';
 
 export default function Rules() {
   const rules = [
@@ -51,23 +52,28 @@ export default function Rules() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
-      <Navbar />
+    <div className="relative min-h-screen bg-slate-900">
+      <PageBackground />
+      <div className="relative z-10">
+        <Navbar />
 
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-cyan-300">
-            Aturan Server
-          </h1>
-          <p className="text-cyan-200 text-lg">
-            Baca dengan seksama dan patuhi semua aturan untuk pengalaman bermain yang menyenangkan
-          </p>
-        </div>
+        <div className="max-w-4xl mx-auto px-4 py-14">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 mb-4">
+              <ScrollText className="h-7 w-7 text-cyan-300" />
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-cyan-300">
+              Aturan Server
+            </h1>
+            <p className="text-cyan-200 text-lg">
+              Baca dengan seksama dan patuhi semua aturan untuk pengalaman bermain yang menyenangkan
+            </p>
+          </div>
 
-        <div className="space-y-6">
+          <div className="space-y-6">
           {/* Rules */}
           {rules.map((section, idx) => (
-            <Card key={idx} className="bg-blue-900/50 border-cyan-500/30">
+            <Card key={idx} className="bg-blue-900/40 border-cyan-500/30 backdrop-blur-sm rounded-2xl hover:border-cyan-500/50 transition-colors">
               <CardHeader>
                 <CardTitle className="text-cyan-300 text-xl flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5" />
@@ -88,7 +94,7 @@ export default function Rules() {
           ))}
 
           {/* Punishments */}
-          <Card className="bg-blue-900/50 border-cyan-500/30">
+          <Card className="bg-blue-900/40 border-cyan-500/30 backdrop-blur-sm rounded-2xl hover:border-cyan-500/50 transition-colors">
             <CardHeader>
               <CardTitle className="text-cyan-300 text-xl flex items-center gap-2">
                 <AlertCircle className="h-5 w-5" />
@@ -100,7 +106,7 @@ export default function Rules() {
                 {punishments.map((punishment, idx) => (
                   <div
                     key={idx}
-                    className="bg-blue-900/50 rounded-lg p-4 border border-cyan-500/20"
+                    className="bg-slate-900/50 rounded-xl p-4 border border-cyan-500/20 hover:border-cyan-500/40 transition-colors"
                   >
                     <h3 className="font-semibold text-cyan-300 mb-1">{punishment.level}</h3>
                     <p className="text-sm text-cyan-200">{punishment.description}</p>
@@ -111,7 +117,7 @@ export default function Rules() {
           </Card>
 
           {/* Important Notice */}
-          <Card className="bg-red-900/30 border-red-500/50">
+          <Card className="bg-red-900/30 border-red-500/50 backdrop-blur-sm rounded-2xl">
             <CardHeader>
               <CardTitle className="text-red-300 text-lg">⚠️ Perhatian Penting</CardTitle>
             </CardHeader>
@@ -127,6 +133,7 @@ export default function Rules() {
               </p>
             </CardContent>
           </Card>
+          </div>
         </div>
       </div>
     </div>

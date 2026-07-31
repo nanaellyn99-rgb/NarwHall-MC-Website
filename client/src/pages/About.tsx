@@ -1,22 +1,29 @@
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageBackground } from '@/components/PageBackground';
+import { Info } from 'lucide-react';
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
-      <Navbar />
+    <div className="relative min-h-screen bg-slate-900">
+      <PageBackground />
+      <div className="relative z-10">
+        <Navbar />
 
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-cyan-300">
-            Tentang Narwhall MC
-          </h1>
-        </div>
+        <div className="max-w-4xl mx-auto px-4 py-14">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 mb-4">
+              <Info className="h-7 w-7 text-cyan-300" />
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-cyan-300">
+              Tentang Narwhall MC
+            </h1>
+          </div>
 
-        <div className="space-y-8">
+          <div className="space-y-8">
           {/* Lore Section */}
-          <Card className="bg-blue-900/50 border-cyan-500/30">
+          <Card className="bg-blue-900/40 border-cyan-500/30 backdrop-blur-sm rounded-2xl">
             <CardHeader>
               <CardTitle className="text-cyan-300 text-2xl">Lore Server</CardTitle>
             </CardHeader>
@@ -37,25 +44,25 @@ export default function About() {
           </Card>
 
           {/* Features Section */}
-          <Card className="bg-blue-900/50 border-cyan-500/30">
+          <Card className="bg-blue-900/40 border-cyan-500/30 backdrop-blur-sm rounded-2xl">
             <CardHeader>
               <CardTitle className="text-cyan-300 text-2xl">Fitur Utama</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-2 gap-4 text-cyan-200">
-                <div className="bg-blue-900/50 rounded-lg p-4 border border-cyan-500/20">
+                <div className="bg-slate-900/50 rounded-xl p-4 border border-cyan-500/20 hover:border-cyan-500/40 transition-colors">
                   <h3 className="font-semibold text-cyan-300 mb-2">Survival Multiplayer</h3>
                   <p className="text-sm">Pengalaman survival yang menantang dengan komunitas yang solid</p>
                 </div>
-                <div className="bg-blue-900/50 rounded-lg p-4 border border-cyan-500/20">
+                <div className="bg-slate-900/50 rounded-xl p-4 border border-cyan-500/20 hover:border-cyan-500/40 transition-colors">
                   <h3 className="font-semibold text-cyan-300 mb-2">Rank System</h3>
                   <p className="text-sm">Tingkatkan rank Anda dan dapatkan keuntungan eksklusif</p>
                 </div>
-                <div className="bg-blue-900/50 rounded-lg p-4 border border-cyan-500/20">
+                <div className="bg-slate-900/50 rounded-xl p-4 border border-cyan-500/20 hover:border-cyan-500/40 transition-colors">
                   <h3 className="font-semibold text-cyan-300 mb-2">Points System</h3>
                   <p className="text-sm">Kumpulkan poin untuk membuka fitur dan item spesial</p>
                 </div>
-                <div className="bg-blue-900/50 rounded-lg p-4 border border-cyan-500/20">
+                <div className="bg-slate-900/50 rounded-xl p-4 border border-cyan-500/20 hover:border-cyan-500/40 transition-colors">
                   <h3 className="font-semibold text-cyan-300 mb-2">Komunitas Aktif</h3>
                   <p className="text-sm">Bergabung dengan ribuan pemain dari seluruh dunia</p>
                 </div>
@@ -64,7 +71,7 @@ export default function About() {
           </Card>
 
           {/* Contact Section */}
-          <Card className="bg-blue-900/50 border-cyan-500/30">
+          <Card className="bg-blue-900/40 border-cyan-500/30 backdrop-blur-sm rounded-2xl">
             <CardHeader>
               <CardTitle className="text-cyan-300 text-2xl">Hubungi Kami</CardTitle>
             </CardHeader>
@@ -80,6 +87,7 @@ export default function About() {
               </p>
             </CardContent>
           </Card>
+          </div>
         </div>
       </div>
     </div>

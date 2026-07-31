@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { useAuth } from '@/_core/hooks/useAuth';
+import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { Navbar } from '@/components/Navbar';
+import { PageBackground } from '@/components/PageBackground';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -12,11 +13,71 @@ import { toast } from 'sonner';
 import { Loader2, Plus, Trash2 } from 'lucide-react';
 import { TRPCError } from '@trpc/server';
 
+function AdminLoginForm() {
+  const { login, loginError, loginPending } = useAdminAuth();
+  const [password, setPassword] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await login(password);
+    } catch {
+      // error tersedia lewat loginError
+    }
+  };
+
+  return (
+    <div className="relative min-h-screen bg-slate-900">
+      <PageBackground />
+      <div className="relative z-10">
+      <Navbar />
+      <div className="max-w-md mx-auto px-4 py-20">
+        <Card className="bg-blue-900/40 border-cyan-500/30 backdrop-blur-sm shadow-xl shadow-cyan-500/10">
+          <CardHeader>
+            <CardTitle className="text-cyan-300 text-2xl text-center">Admin Login</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <Label htmlFor="password" className="text-cyan-200 mb-2 block">
+                  Password Admin
+                </Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Masukkan password"
+                  className="bg-slate-900/60 border-cyan-500/30 text-cyan-100"
+                  autoFocus
+                />
+              </div>
+              {loginError && (
+                <p className="text-red-400 text-sm text-center">{loginError}</p>
+              )}
+              <Button
+                type="submit"
+                disabled={loginPending || !password}
+                className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold"
+              >
+                {loginPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                ) : null}
+                Masuk
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Admin() {
-  const { user, isAuthenticated, loading } = useAuth();
+  const { isAdmin, loading, logout } = useAdminAuth();
   const [activeTab, setActiveTab] = useState('ranks');
 
-  // Redirect if not authenticated or not admin
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900 flex items-center justify-center">
@@ -25,31 +86,29 @@ export default function Admin() {
     );
   }
 
-  if (!isAuthenticated || user?.role !== 'admin') {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
-        <Navbar />
-        <div className="max-w-4xl mx-auto px-4 py-12 text-center">
-          <h1 className="text-3xl font-bold text-red-400 mb-4">Akses Ditolak</h1>
-          <p className="text-cyan-200 mb-8">
-            Anda tidak memiliki akses ke halaman admin. Silakan login dengan akun admin.
-          </p>
-          <Button className="bg-cyan-500 hover:bg-cyan-600">
-            Kembali ke Home
-          </Button>
-        </div>
-      </div>
-    );
+  if (!isAdmin) {
+    return <AdminLoginForm />;
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
+    <div className="relative min-h-screen bg-slate-900">
+      <PageBackground />
+      <div className="relative z-10">
       <Navbar />
 
       <div className="max-w-6xl mx-auto px-4 py-12">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-cyan-300 mb-2">Admin Dashboard</h1>
-          <p className="text-cyan-200">Kelola konten server Narwhall MC</p>
+        <div className="mb-8 flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <h1 className="text-4xl font-bold text-cyan-300 mb-2">Admin Dashboard</h1>
+            <p className="text-cyan-200">Kelola konten server Narwhall MC</p>
+          </div>
+          <Button
+            onClick={() => logout()}
+            variant="outline"
+            className="border-cyan-500/30 text-cyan-200 hover:bg-cyan-500/10"
+          >
+            Logout
+          </Button>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -88,6 +147,7 @@ export default function Admin() {
             <TopUpManagement />
           </TabsContent>
         </Tabs>
+      </div>
       </div>
     </div>
   );
